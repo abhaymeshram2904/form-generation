@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+${commonCss}
+
+/* Account Opening theme */
+.header { background-color: #003366; }
+.section-header { background-color: #e8f0fe; border: 1px solid #c5d5ea; }
+.section-title-en, .section-title-ar { color: #003366; }
+table.fields { border: 1px solid #c5d5ea; }
+table.fields td { border: 1px solid #dde5ee; }
+td.label { background-color: #f5f8fc; }
+.declaration { border: 1px solid #dde5ee; background-color: #fafbfc; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>ACCOUNT OPENING FORM</h1>
+      <p>New Customer Application</p>
+    </div>
+    <div class="header-right ar">
+      <h1>نموذج فتح حساب</h1>
+      <p>طلب عميل جديد</p>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="ref-bar">
+    <span class="ref-left">Ref No: ${refNo}</span>
+    <span class="ref-right">Date / التاريخ: ${formDate}</span>
+    <div class="clear"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Personal Information</span>
+      <span class="section-title-ar ar">المعلومات الشخصية</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>First Name</div><div class="lbl-ar ar">الاسم الأول</div></td>
+        <td class="value">${firstName}</td>
+        <td class="label"><div>Last Name</div><div class="lbl-ar ar">اسم العائلة</div></td>
+        <td class="value">${lastName}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Date of Birth</div><div class="lbl-ar ar">تاريخ الميلاد</div></td>
+        <td class="value">${dateOfBirth}</td>
+        <td class="label"><div>Gender</div><div class="lbl-ar ar">الجنس</div></td>
+        <td class="value">${gender}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Email</div><div class="lbl-ar ar">البريد الإلكتروني</div></td>
+        <td class="value">${email}</td>
+        <td class="label"><div>Phone</div><div class="lbl-ar ar">الهاتف</div></td>
+        <td class="value">${phone}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Identity Details</span>
+      <span class="section-title-ar ar">تفاصيل الهوية</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Emirates ID</div><div class="lbl-ar ar">رقم الهوية الإماراتية</div></td>
+        <td class="value">${emiratesId}</td>
+        <td class="label"><div>Passport Number</div><div class="lbl-ar ar">رقم جواز السفر</div></td>
+        <td class="value">${passportNumber}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Nationality</div><div class="lbl-ar ar">الجنسية</div></td>
+        <td class="value">${nationality}</td>
+        <td class="label"></td><td class="value"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Address</span>
+      <span class="section-title-ar ar">العنوان</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Address Line 1</div><div class="lbl-ar ar">سطر العنوان ١</div></td>
+        <td class="value">${addressLine1}</td>
+        <td class="label"><div>Address Line 2</div><div class="lbl-ar ar">سطر العنوان ٢</div></td>
+        <td class="value">${addressLine2}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>City</div><div class="lbl-ar ar">المدينة</div></td>
+        <td class="value">${city}</td>
+        <td class="label"><div>Country</div><div class="lbl-ar ar">الدولة</div></td>
+        <td class="value">${country}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>PO Box</div><div class="lbl-ar ar">صندوق البريد</div></td>
+        <td class="value">${poBox}</td>
+        <td class="label"></td><td class="value"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Account Details</span>
+      <span class="section-title-ar ar">تفاصيل الحساب</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Account Type</div><div class="lbl-ar ar">نوع الحساب</div></td>
+        <td class="value">${accountType}</td>
+        <td class="label"><div>Currency</div><div class="lbl-ar ar">العملة</div></td>
+        <td class="value">${currency}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Initial Deposit</div><div class="lbl-ar ar">الإيداع الأولي</div></td>
+        <td class="value">${initialDeposit}</td>
+        <td class="label"><div>Occupation</div><div class="lbl-ar ar">المهنة</div></td>
+        <td class="value">${occupation}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Annual Income</div><div class="lbl-ar ar">الدخل السنوي</div></td>
+        <td class="value">${annualIncome}</td>
+        <td class="label"></td><td class="value"></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- CRS / Tax Residency -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">CRS - Tax Residency Self-Certification</span>
+      <span class="section-title-ar ar">الإقرار الذاتي للإقامة الضريبية</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label" style="width:30%;"><div>Are you a tax resident of any country other than the country of account?</div><div class="lbl-ar ar">هل أنت مقيم ضريبياً في أي دولة أخرى غير دولة الحساب؟</div></td>
+        <td class="value" style="width:70%;">${taxResidentOther}</td>
+      </tr>
+    </table>
+    <table class="fields" style="margin-top: 2px;">
+      <tr style="background-color: #e8f0fe;">
+        <td class="label" style="width:5%; text-align:center; font-size:8px;">#</td>
+        <td class="label" style="width:25%;"><div>Country of Tax Residence</div><div class="lbl-ar ar">دولة الإقامة الضريبية</div></td>
+        <td class="label" style="width:25%;"><div>Tax Identification Number (TIN)</div><div class="lbl-ar ar">رقم التعريف الضريبي</div></td>
+        <td class="label" style="width:20%;"><div>TIN Issuing Country</div><div class="lbl-ar ar">دولة إصدار الرقم الضريبي</div></td>
+        <td class="label" style="width:25%;"><div>Reason if no TIN</div><div class="lbl-ar ar">السبب في حال عدم توفر الرقم</div></td>
+      </tr>
+      {{#each crsEntries}}
+      <tr class="${_rowClass}">
+        <td class="value" style="text-align:center; font-size:8px;">${_index}</td>
+        <td class="value">${country}</td>
+        <td class="value">${tin}</td>
+        <td class="value">${tinCountry}</td>
+        <td class="value">${reasonNoTin}</td>
+      </tr>
+      {{/each}}
+    </table>
+  </div>
+
+  <!-- Nominee (conditional) -->
+  {{#if showNominee}}
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Nominee Details</span>
+      <span class="section-title-ar ar">تفاصيل المرشح</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Nominee Name</div><div class="lbl-ar ar">اسم المرشح</div></td>
+        <td class="value">${nomineeName}</td>
+        <td class="label"><div>Relationship</div><div class="lbl-ar ar">العلاقة</div></td>
+        <td class="value">${nomineeRelation}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Nominee ID</div><div class="lbl-ar ar">رقم هوية المرشح</div></td>
+        <td class="value">${nomineeId}</td>
+        <td class="label"><div>Nominee Phone</div><div class="lbl-ar ar">هاتف المرشح</div></td>
+        <td class="value">${nomineePhone}</td>
+      </tr>
+    </table>
+  </div>
+  {{#else}}
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Nominee Details</span>
+      <span class="section-title-ar ar">تفاصيل المرشح</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="value" style="text-align:center; color:#999; font-style:italic; width:100%;">No nominee designated / لم يتم تعيين مرشح</td>
+      </tr>
+    </table>
+  </div>
+  {{/if}}
+
+  <div class="signature-section">
+    <div class="declaration">
+      <div>I hereby declare that the information provided above is true and correct to the best of my knowledge. I agree to abide by the terms and conditions of the bank.</div>
+      <div class="ar">أقر بأن المعلومات المقدمة أعلاه صحيحة وكاملة على حد علمي. أوافق على الالتزام بشروط وأحكام البنك.</div>
+    </div>
+    <table class="sig-table">
+      <tr>
+        <td>Customer Signature / توقيع العميل</td>
+        <td>Date / التاريخ</td>
+        <td>Bank Official / مسؤول البنك</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="footer">This is a system-generated form. Please verify all details before signing.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+${commonCss}
+
+/* Credit Card theme */
+.header { background-color: #7b1fa2; }
+.section-header { background-color: #f3e5f5; border: 1px solid #ce93d8; }
+.section-title-en, .section-title-ar { color: #4a148c; }
+table.fields { border: 1px solid #ce93d8; }
+table.fields td { border: 1px solid #e1bee7; }
+td.label { background-color: #faf5fc; }
+.declaration { border: 1px solid #e1bee7; background-color: #faf5fc; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>CREDIT CARD APPLICATION</h1>
+      <p>New Card Request</p>
+    </div>
+    <div class="header-right ar">
+      <h1>طلب بطاقة ائتمان</h1>
+      <p>طلب بطاقة جديدة</p>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="ref-bar">
+    <span class="ref-left">Ref No: ${refNo}</span>
+    <span class="ref-right">Date / التاريخ: ${formDate}</span>
+    <div class="clear"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Personal Information</span>
+      <span class="section-title-ar ar">المعلومات الشخصية</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Full Name</div><div class="lbl-ar ar">الاسم الكامل</div></td>
+        <td class="value">${fullName}</td>
+        <td class="label"><div>Date of Birth</div><div class="lbl-ar ar">تاريخ الميلاد</div></td>
+        <td class="value">${dateOfBirth}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Emirates ID</div><div class="lbl-ar ar">رقم الهوية الإماراتية</div></td>
+        <td class="value">${emiratesId}</td>
+        <td class="label"><div>Nationality</div><div class="lbl-ar ar">الجنسية</div></td>
+        <td class="value">${nationality}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Email</div><div class="lbl-ar ar">البريد الإلكتروني</div></td>
+        <td class="value">${email}</td>
+        <td class="label"><div>Mobile</div><div class="lbl-ar ar">الهاتف المحمول</div></td>
+        <td class="value">${mobile}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Residential Address</span>
+      <span class="section-title-ar ar">عنوان السكن</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Address</div><div class="lbl-ar ar">العنوان</div></td>
+        <td class="value">${address}</td>
+        <td class="label"><div>City</div><div class="lbl-ar ar">المدينة</div></td>
+        <td class="value">${city}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Country</div><div class="lbl-ar ar">الدولة</div></td>
+        <td class="value">${country}</td>
+        <td class="label"><div>PO Box</div><div class="lbl-ar ar">صندوق البريد</div></td>
+        <td class="value">${poBox}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Employment Details</span>
+      <span class="section-title-ar ar">تفاصيل التوظيف</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Employer Name</div><div class="lbl-ar ar">اسم جهة العمل</div></td>
+        <td class="value">${employerName}</td>
+        <td class="label"><div>Designation</div><div class="lbl-ar ar">المسمى الوظيفي</div></td>
+        <td class="value">${designation}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Monthly Salary</div><div class="lbl-ar ar">الراتب الشهري</div></td>
+        <td class="value">${monthlySalary}</td>
+        <td class="label"><div>Years of Service</div><div class="lbl-ar ar">سنوات الخدمة</div></td>
+        <td class="value">${yearsOfService}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Card Details</span>
+      <span class="section-title-ar ar">تفاصيل البطاقة</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Card Type</div><div class="lbl-ar ar">نوع البطاقة</div></td>
+        <td class="value">${cardType}</td>
+        <td class="label"><div>Card Variant</div><div class="lbl-ar ar">فئة البطاقة</div></td>
+        <td class="value">${cardVariant}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Credit Limit Requested</div><div class="lbl-ar ar">الحد الائتماني المطلوب</div></td>
+        <td class="value">${creditLimit}</td>
+        <td class="label"><div>Supplementary Card</div><div class="lbl-ar ar">بطاقة إضافية</div></td>
+        <td class="value">${supplementaryCard}</td>
+      </tr>
+      <tr>
+        <td class="label"><div>Name on Card</div><div class="lbl-ar ar">الاسم على البطاقة</div></td>
+        <td class="value">${nameOnCard}</td>
+        <td class="label"><div>Statement Delivery</div><div class="lbl-ar ar">تسليم كشف الحساب</div></td>
+        <td class="value">${statementDelivery}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title-en">Existing Banking Relationship</span>
+      <span class="section-title-ar ar">العلاقة المصرفية القائمة</span>
+      <div class="clear"></div>
+    </div>
+    <table class="fields">
+      <tr>
+        <td class="label"><div>Account Number</div><div class="lbl-ar ar">رقم الحساب</div></td>
+        <td class="value">${existingAccountNo}</td>
+        <td class="label"><div>Branch</div><div class="lbl-ar ar">الفرع</div></td>
+        <td class="value">${branch}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="signature-section">
+    <div class="declaration">
+      <div>I hereby apply for a credit card and confirm that the information provided is accurate. I agree to the terms, conditions, and fee schedule of the credit card facility. I authorize the bank to verify my details with relevant authorities.</div>
+      <div class="ar">أتقدم بطلب الحصول على بطاقة ائتمان وأؤكد أن المعلومات المقدمة صحيحة. أوافق على الشروط والأحكام وجدول الرسوم الخاص بتسهيل البطاقة الائتمانية. أفوض البنك بالتحقق من بياناتي لدى الجهات المختصة.</div>
+    </div>
+    <table class="sig-table">
+      <tr>
+        <td>Applicant Signature / توقيع مقدم الطلب</td>
+        <td>Date / التاريخ</td>
+        <td>Bank Official / مسؤول البنك</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="footer">This is a system-generated form. Please verify all details before signing.</div>
+</div>
+</body>
+</html>

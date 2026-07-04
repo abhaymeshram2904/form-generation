@@ -1,0 +1,40 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', 'NotoArabic', sans-serif; color: #1a1a1a; font-size: 10px; }
+.ar { font-family: 'NotoArabic', 'Inter', sans-serif; direction: rtl; }
+.clear { clear: both; }
+
+.page { width: 100%; padding: 0; }
+
+/* Header */
+.header { color: white; padding: 18px 28px; overflow: hidden; }
+.header-left { float: left; }
+.header-right { float: right; text-align: right; }
+.header h1 { font-size: 18px; margin: 0; }
+.header p { font-size: 10px; opacity: 0.85; margin-top: 3px; }
+
+/* Ref bar */
+.ref-bar { padding: 6px 28px; font-size: 9px; color: #666; border-bottom: 1px solid #e0e0e0; overflow: hidden; }
+.ref-left { float: left; }
+.ref-right { float: right; }
+
+/* Sections */
+.section { margin: 10px 18px; }
+.section-header { padding: 6px 12px; border-bottom: none; overflow: hidden; }
+.section-title-en { float: left; font-size: 11px; font-weight: bold; }
+.section-title-ar { float: right; font-size: 11px; font-weight: bold; }
+
+/* Field table */
+table.fields { width: 100%; border-collapse: collapse; }
+table.fields td { padding: 6px 10px; font-size: 10px; vertical-align: middle; }
+td.label { width: 22%; font-weight: bold; }
+td.label .lbl-ar { font-size: 8px; color: #666; margin-top: 1px; }
+td.value { width: 28%; min-height: 24px; }
+
+/* Signature */
+.signature-section { margin: 25px 18px 8px; page-break-inside: avoid; }
+.declaration { font-size: 8px; color: #555; padding: 8px 12px; margin-bottom: 16px; line-height: 1.5; }
+.declaration .ar { text-align: right; margin-top: 5px; }
+table.sig-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+table.sig-table td { width: 33%; text-align: center; padding-top: 45px; border-top: 1px solid #333; font-size: 9px; color: #555; }
+
+.footer { text-align: center; font-size: 7px; color: #999; padding: 8px; border-top: 1px solid #eee; margin-top: 16px; }

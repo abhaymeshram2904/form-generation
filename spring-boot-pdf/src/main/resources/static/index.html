@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF Form Generator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; }
+  .toolbar { background: linear-gradient(135deg, #003366, #004d99); color: white; padding: 20px 32px; text-align: center; }
+  .toolbar h1 { font-size: 22px; margin-bottom: 4px; }
+  .toolbar p { opacity: 0.8; font-size: 13px; }
+  .container { max-width: 700px; margin: 30px auto; padding: 0 16px; }
+  .card { background: white; border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h2 { font-size: 15px; color: #003366; margin-bottom: 12px; }
+  .btn { padding: 8px 18px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; margin-right: 8px; }
+  .btn:hover { opacity: 0.85; }
+  .btn-primary { background: #003366; color: white; }
+  .btn-outline { background: white; color: #333; border: 1px solid #ccc; }
+  #templates { min-height: 60px; }
+  .tmpl-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+  .tmpl-row:last-child { border-bottom: none; }
+  .tmpl-name { font-weight: 600; font-size: 14px; }
+  #status { text-align: center; margin-top: 12px; font-size: 13px; color: #555; min-height: 20px; }
+  pre { background: #f8f8f8; padding: 12px; border-radius: 6px; font-size: 11px; overflow-x: auto; border: 1px solid #e0e0e0; margin-top: 8px; white-space: pre-wrap; }
+  .note { background: #fffde7; border: 1px solid #fff9c4; border-radius: 6px; padding: 12px 16px; font-size: 12px; color: #5d4037; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <h1>PDF Form Generator</h1>
+  <p>Dynamic templates — add new forms without restart</p>
+</div>
+
+<div class="container">
+  <div class="note">
+    <strong>External templates:</strong> Drop a new <code>.html</code> file into <code>forms/templates/</code> and it's instantly available via API — no restart needed.
+  </div>
+
+  <div class="card">
+    <h2>Available Templates</h2>
+    <div id="templates">Loading...</div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="card">
+    <h2>API Reference</h2>
+    <p style="font-size:12px;margin-bottom:8px"><strong>List templates (auto-discovers from disk):</strong></p>
+    <pre>GET /api/form/templates</pre>
+
+    <p style="font-size:12px;margin:12px 0 8px"><strong>Download sample PDF:</strong></p>
+    <pre>GET /api/form/sample/{template-name}</pre>
+
+    <p style="font-size:12px;margin:12px 0 8px"><strong>Generate PDF with dynamic data:</strong></p>
+    <pre>POST /api/form/generate-pdf
+Content-Type: application/json
+
+{
+  "template": "account-opening",
+  "data": {
+    "refNo": "ACC-001",
+    "formDate": "28/06/2026",
+    "firstName": "Abhay",
+    ...
+  }
+}</pre>
+
+    <p style="font-size:12px;margin:12px 0 8px"><strong>Directory structure:</strong></p>
+    <pre>forms/
+├── templates/       ← Drop new .html here (auto-discovered)
+│   ├── account-opening.html
+│   ├── credit-card.html
+│   └── loan-application.html   ← just add file, no restart
+├── fonts/           ← .ttf/.otf fonts (auto-registered)
+│   ├── Inter.ttf
+│   ├── NotoSansArabic-Regular.ttf
+│   └── NotoSansArabic-Bold.ttf
+└── css/
+    └── common.css   ← shared styles injected into all templates</pre>
+  </div>
+</div>
+
+<script>
+async function loadTemplates() {
+  try {
+    const res = await fetch('/api/form/templates');
+    const data = await res.json();
+    const container = document.getElementById('templates');
+    const names = Object.keys(data);
+
+    if (names.length === 0) {
+      container.innerHTML = '<p style="color:#999;font-size:13px">No templates found in forms/templates/</p>';
+      return;
+    }
+
+    container.innerHTML = names.map(name => {
+      const info = data[name];
+      const sampleBtn = info.hasSampleData
+        ? `<button class="btn btn-primary" onclick="downloadSample('${name}')">Download Sample</button>`
+        : '';
+      return `<div class="tmpl-row">
+        <span class="tmpl-name">${name}</span>
+        <div>${sampleBtn}</div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('templates').innerHTML = '<p style="color:red">Failed to load templates</p>';
+  }
+}
+
+async function downloadSample(template) {
+  const status = document.getElementById('status');
+  status.textContent = 'Generating ' + template + '...';
+  try {
+    const res = await fetch('/api/form/sample/' + template);
+    if (!res.ok) throw new Error('Server error: ' + res.status);
+    const data = await res.json();
+    const bytes = Uint8Array.from(atob(data.base64Pdf), c => c.charCodeAt(0));
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = data.fileName;
+    a.click();
+    status.textContent = 'Downloaded: ' + data.fileName;
+  } catch (e) {
+    status.textContent = 'Error: ' + e.message;
+  }
+  setTimeout(() => status.textContent = '', 4000);
+}
+
+loadTemplates();
+</script>
+</body>
+</html>

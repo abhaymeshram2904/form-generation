@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+${commonCss}
+
+/* WPS Form Theme */
+body { font-size: 9px; }
+.page { width: 100%; padding: 0; }
+
+/* Top blue accent line */
+.top-accent { height: 4px; background: linear-gradient(to right, #2968a3, #4a9ad4); }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #2968a3 0%, #4a9ad4 100%);
+  color: white; padding: 12px 20px; overflow: hidden;
+}
+.header-left { float: left; }
+.header-right { float: right; text-align: center; padding-top: 4px; }
+.header h1 { font-size: 13px; margin: 0; font-weight: 700; }
+.header p { font-size: 11px; margin-top: 2px; }
+
+.logo-area { display: inline-block; vertical-align: middle; }
+.logo-text { font-size: 28px; font-weight: 900; color: white; letter-spacing: 2px; }
+.logo-sub { font-size: 14px; margin-left: 6px; vertical-align: middle; }
+
+/* Section headers */
+.sec-hdr {
+  background: linear-gradient(to right, #2968a3, #4a9ad4);
+  color: white; padding: 4px 10px; font-size: 9px; font-weight: 700;
+  overflow: hidden; margin-top: 6px;
+}
+.sec-hdr-en { float: left; }
+.sec-hdr-ar { float: right; }
+
+/* Form table */
+table.form { width: 100%; border-collapse: collapse; }
+table.form td { padding: 4px 8px; font-size: 8.5px; vertical-align: middle; border: 0.5px solid #c5d5e8; }
+tr.alt td { background-color: #eaf1f8; }
+td.lbl { font-weight: 600; color: #1a3d5c; width: 28%; }
+td.lbl-ar { font-weight: 600; color: #1a3d5c; width: 22%; text-align: right; }
+td.val { color: #333; }
+td.field-line { border-bottom: 1px dotted #999; min-height: 18px; }
+
+/* Checkbox area */
+.chk { display: inline-block; width: 12px; height: 12px; border: 1px solid #2968a3; margin-right: 3px; vertical-align: middle; text-align: center; font-size: 8px; }
+.chk-filled { background-color: #2968a3; color: white; }
+
+/* Declaration */
+.decl-box { border: 0.5px solid #c5d5e8; padding: 6px 10px; font-size: 8px; line-height: 1.5; margin-top: 2px; }
+.decl-box .en { color: #333; }
+.decl-box .ar-text { color: #333; text-align: right; margin-top: 4px; }
+
+/* Required docs */
+.req-hdr { background-color: #d94040; color: white; padding: 4px 10px; font-size: 9px; font-weight: 700; overflow: hidden; margin-top: 6px; }
+.req-list { padding: 4px 10px; font-size: 8px; border: 0.5px solid #c5d5e8; }
+.req-list table { width: 100%; }
+.req-list td { padding: 2px 4px; border: none; font-size: 8px; }
+
+/* Bank use only */
+.bank-hdr { background: linear-gradient(to right, #2968a3, #4a9ad4); color: white; padding: 4px 10px; font-size: 9px; font-weight: 700; overflow: hidden; margin-top: 6px; }
+
+/* Signature lines */
+.sig-line-dotted { border-bottom: 1px dotted #999; min-width: 120px; display: inline-block; }
+
+/* Bottom accent */
+.bottom-accent { height: 4px; background: linear-gradient(to right, #2968a3, #4a9ad4); margin-top: 8px; }
+
+.clear { clear: both; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Top blue line -->
+  <div class="top-accent"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <span class="logo-text">BANK</span>
+      <span class="logo-sub ar">المصرف</span>
+    </div>
+    <div class="header-right">
+      <h1>Wages Protection System Registration Form (WPS)</h1>
+      <p class="ar">نموذج تسجيل نظام حماية الأجور</p>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <!-- Personal / Business Details -->
+  <div class="sec-hdr">
+    <span class="sec-hdr-en">Personal / Business Details</span>
+    <span class="sec-hdr-ar ar">البيانات الشخصية / بيانات العمل</span>
+    <div class="clear"></div>
+  </div>
+  <table class="form">
+    <tr>
+      <td class="lbl">Corporate Name:</td>
+      <td class="val">${corporateName}</td>
+      <td class="lbl-ar ar">:اسم الشركة</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">International Bank Account Number (IBAN):</td>
+      <td class="val">${iban}</td>
+      <td class="lbl-ar ar">:رقم الحساب المصرفي الدولي</td>
+    </tr>
+    <tr>
+      <td class="lbl">Company Registration No. (CR):</td>
+      <td class="val">${companyRegNo}</td>
+      <td class="lbl-ar ar">:رقم تسجيل الشركة</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">Company Establishment or Qatari ID (EID):</td>
+      <td class="val">${companyEid}</td>
+      <td class="lbl-ar ar">:الهوية القطرية أو هوية المنشأة</td>
+    </tr>
+    <tr>
+      <td class="lbl">Expiry Date:</td>
+      <td class="val">${eidExpiryDate}</td>
+      <td class="lbl-ar ar">:تاريخ الانتهاء</td>
+    </tr>
+  </table>
+
+  <!-- Payer info (if different from employer) -->
+  <table class="form" style="margin-top: 4px;">
+    <tr class="alt">
+      <td colspan="3" style="font-size: 7.5px; color: #555; font-style: italic;">
+        To be completed if Payer is different than the Employer
+        <span style="float:right;" class="ar">يستكمل فقط في حال اختلفت جهة العمل عن جهة الدفع</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="lbl">Payer name:</td>
+      <td class="val">${payerName}</td>
+      <td class="lbl-ar ar">:اسم جهة الدفع</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">Payer QID/EID:</td>
+      <td class="val">${payerQidEid}</td>
+      <td class="lbl-ar ar">:رقم بطاقة إثبات الشخصية / قيد المنشأة لجهة الدفع</td>
+    </tr>
+    <tr>
+      <td class="lbl">Company e-mail:</td>
+      <td class="val">${companyEmail}</td>
+      <td class="lbl-ar ar">:البريد الإلكتروني الخاص بالشركة</td>
+    </tr>
+  </table>
+
+  <!-- Company Representative Details -->
+  <div class="sec-hdr">
+    <span class="sec-hdr-en">Company Representative details</span>
+    <span class="sec-hdr-ar ar">بيانات مندوب الشركة</span>
+    <div class="clear"></div>
+  </div>
+  <table class="form">
+    <tr>
+      <td class="lbl">Name:</td>
+      <td class="val">${repName}</td>
+      <td class="lbl-ar ar">:الاسم</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">QID:</td>
+      <td class="val">${repQid}</td>
+      <td class="lbl-ar ar">:رقم بطاقة إثبات الشخصية</td>
+    </tr>
+    <tr>
+      <td class="lbl">Mobile:</td>
+      <td class="val">${repMobile}</td>
+      <td class="lbl-ar ar">:الهاتف</td>
+    </tr>
+  </table>
+
+  <!-- WPS Online Registration -->
+  <div class="sec-hdr">
+    <span class="sec-hdr-en">WPS Online Registration</span>
+    <span class="sec-hdr-ar ar">التسجيل الإلكتروني لنظام حماية الأجور</span>
+    <div class="clear"></div>
+  </div>
+  <table class="form">
+    <tr>
+      <td class="lbl">User ID's</td>
+      <td class="val" style="text-align: center;">
+        <span class="chk">${userIdThree}</span> three / ثلاثة
+        &#160;&#160;
+        <span class="chk">${userIdTwo}</span> two / اثنان
+        &#160;&#160;
+        <span class="chk">${userIdOne}</span> one / واحد
+      </td>
+      <td class="lbl-ar ar">اسم المستخدم</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">Method of user ID &amp; password delivery</td>
+      <td class="val" style="text-align: center;">
+        <span class="chk">${methodEmail}</span> Email/OTP - بريد إلكتروني / كلمة المرور لمرة واحدة
+        &#160;&#160;
+        <span class="chk">${methodSms}</span> SMS/OTP - رسالة قصيرة / كلمة المرور لمرة واحدة
+      </td>
+      <td class="lbl-ar ar">طريقة تقديم كلمة المرور واسم المستخدم</td>
+    </tr>
+    <tr>
+      <td class="lbl">Special Instruction</td>
+      <td class="val">${specialInstruction}</td>
+      <td class="lbl-ar ar">تعليمات خاصة</td>
+    </tr>
+  </table>
+
+  <!-- E-Statement -->
+  <div class="sec-hdr">
+    <span class="sec-hdr-en">E-Statement</span>
+    <span class="sec-hdr-ar ar">كشف الحساب الإلكتروني</span>
+    <div class="clear"></div>
+  </div>
+  <table class="form">
+    <tr>
+      <td colspan="3" style="font-size: 8px; line-height: 1.4;">
+        <div>I'm authorizing the Bank to use the above Email address for my E-statement</div>
+        <div>Yes / No (please provide alternative Email Address in case of No)</div>
+        <div style="margin-top: 4px;">
+          <span class="chk">${eStatementYes}</span> Yes / نعم
+          &#160;&#160;&#160;
+          <span class="chk">${eStatementNo}</span> No / لا
+        </div>
+        <div class="ar" style="margin-top: 4px; font-size: 7.5px;">
+          أخول مصرف قطر الإسلامي استخدام عنوان البريد الإلكتروني أعلاه لإرسال كشف الحساب الإلكتروني الخاص بي. نعم / لا (يرجى تقديم عنوان بريد إلكتروني بديل في حالة الإجابة بـ «لا»)
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Declaration and Signature -->
+  <div class="sec-hdr">
+    <span class="sec-hdr-en">Declaration and Signature</span>
+    <span class="sec-hdr-ar ar">الإقرار والتوقيع</span>
+    <div class="clear"></div>
+  </div>
+  <div class="decl-box">
+    <div class="en">
+      I/We confirm that all the above information provided is true and correct, and hereby request and authorize Qatar Islamic Bank to register the company in Wages Protection System (WPS) and process the salaries of employees periodically. I/We confirm that I/We have read, understood, and agreed to comply with the Wages Protection System Terms and Condition.
+    </div>
+    <div class="ar-text ar">
+      أنا / نحن نقر بأن جميع المعلومات أعلاه والمقدمة مع هذا الطلب صحيحة. كما أطلب / نطلب و أفوض / نفوض مصرف قطر الإسلامي بتسجيل الشركة في نظام حماية الأجور WPS وتنفيذ الرواتب دورياً. هذا وأقر / نقر بأنني / أننا قد قرأت / قرأنا وفهمت / فهمنا شروط وأحكام نظام حماية الأجور.
+    </div>
+  </div>
+  <table class="form" style="margin-top: 4px;">
+    <tr>
+      <td class="lbl">Authorized Signatory</td>
+      <td class="val" style="min-height: 40px; height: 40px;"></td>
+      <td class="lbl-ar ar">المفوض بالتوقيع</td>
+    </tr>
+  </table>
+
+  <!-- Required Documents -->
+  <div class="req-hdr">
+    <span class="sec-hdr-en">Required Documents</span>
+    <span class="sec-hdr-ar ar">الوثائق المطلوبة</span>
+    <div class="clear"></div>
+  </div>
+  <div class="req-list">
+    <table>
+      <tr>
+        <td>• Company Valid CR</td>
+        <td style="text-align: right;" class="ar">• سجل تجاري ساري المفعول لجهة العمل</td>
+      </tr>
+      <tr>
+        <td>• Company Valid EID</td>
+        <td style="text-align: right;" class="ar">• قيد المنشأة ساري المفعول لجهة العمل</td>
+      </tr>
+      <tr>
+        <td>• Qatari ID of the Authorized Signature</td>
+        <td style="text-align: right;" class="ar">• البطاقة الشخصية للمفوضين بالتوقيع</td>
+      </tr>
+      <tr>
+        <td>• Trade License</td>
+        <td style="text-align: right;" class="ar">• الرخصة التجارية</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- For Bank use only -->
+  <div class="bank-hdr">
+    <span class="sec-hdr-en">For Bank use only</span>
+    <span class="sec-hdr-ar ar">لاستخدام المصرف فقط</span>
+    <div class="clear"></div>
+  </div>
+  <table class="form">
+    <tr>
+      <td class="lbl">Authorized Signatory:</td>
+      <td class="val">${bankAuthSignatory}</td>
+      <td class="lbl-ar ar">:المفوض بالتوقيع</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">Signature Verification By:</td>
+      <td class="val">${bankSigVerification}</td>
+      <td class="lbl-ar ar">:التحقق من التوقيع</td>
+    </tr>
+    <tr>
+      <td class="lbl">Registration Completed By:</td>
+      <td class="val">${bankRegCompletedBy}</td>
+      <td class="lbl-ar ar">:قام بالتسجيل</td>
+    </tr>
+    <tr class="alt">
+      <td class="lbl">Name:</td>
+      <td class="val">${bankOfficerName}</td>
+      <td class="lbl-ar ar">:الاسم</td>
+    </tr>
+    <tr>
+      <td class="lbl">Signature:</td>
+      <td class="val" style="min-height: 30px; height: 30px;"></td>
+      <td class="lbl-ar ar">:التوقيع</td>
+    </tr>
+  </table>
+
+  <!-- Bottom blue line -->
+  <div class="bottom-accent"></div>
+
+</div>
+</body>
+</html>
